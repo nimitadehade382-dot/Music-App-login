@@ -3,99 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Music App Login</title>
+<title>Customer Login</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px;
-    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    background: #f8fafc; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
   }
   .card {
-    width: 100%; max-width: 400px;
-    background: rgba(255,255,255,0.55);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,0.6);
-    border-radius: 22px;
-    box-shadow: 0 12px 40px rgba(120,80,160,0.22);
-    padding: 40px 34px;
-    text-align: center;
+    display: flex; width: 100%; max-width: 860px;
+    background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 12px 44px rgba(15,23,42,.14);
   }
-  .logo {
-    width: 68px; height: 68px; margin: 0 auto 16px;
-    background: linear-gradient(135deg, #ec4899, #8b5cf6);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 32px; color: #fff;
-    box-shadow: 0 6px 18px rgba(139,92,246,0.4);
+  .left {
+    flex: 1; background: linear-gradient(160deg, #6366f1 0%, #8b5cf6 100%);
+    color: #fff; padding: 44px 34px;
+    display: flex; flex-direction: column; justify-content: center;
   }
-  h1 { color: #4c1d95; font-size: 24px; margin-bottom: 4px; }
-  .sub { color: #6d28d9; font-size: 13px; margin-bottom: 26px; opacity: .8; }
-  input {
-    width: 100%; padding: 13px 15px; margin-bottom: 14px;
-    border: 1.5px solid rgba(255,255,255,0.8);
-    background: rgba(255,255,255,0.75);
-    border-radius: 12px; font-size: 14px;
-    transition: border-color .2s, box-shadow .2s;
+  .left h2 { font-size: 26px; margin-bottom: 12px; }
+  .left p { font-size: 14px; opacity: .9; line-height: 1.6; }
+  .left .icon { font-size: 46px; margin-bottom: 18px; }
+  .right { flex: 1.2; padding: 44px 38px; }
+  .right h1 { color: #1e293b; font-size: 24px; margin-bottom: 6px; }
+  .right .sub { color: #64748b; font-size: 14px; margin-bottom: 26px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+  input, select {
+    width: 100%; padding: 12px 14px; margin-bottom: 16px;
+    border: 1.5px solid #e2e8f0; border-radius: 8px;
+    font-size: 14px; transition: border-color .2s;
   }
-  input:focus { outline: none; border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
-  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 13px; color: #5b21b6; }
-  .row a { color: #7c3aed; text-decoration: none; font-weight: 600; }
+  input:focus, select:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.14); }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 13px; }
+  .row a { color: #6366f1; text-decoration: none; }
   .row a:hover { text-decoration: underline; }
-  .remember { display: flex; align-items: center; gap: 6px; }
+  .remember { display: flex; align-items: center; gap: 6px; color: #475569; }
   .remember input { width: auto; margin: 0; }
   button {
-    width: 100%; padding: 13px;
-    background: linear-gradient(135deg, #ec4899, #8b5cf6);
-    color: #fff; border: none; border-radius: 12px;
-    font-size: 15px; font-weight: 700; cursor: pointer;
-    transition: transform .15s, box-shadow .2s;
+    width: 100%; padding: 13px; background: #6366f1; color: #fff;
+    border: none; border-radius: 8px; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: background .2s;
   }
-  button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(139,92,246,0.4); }
+  button:hover { background: #4f46e5; }
+  .link-btn {
+    background: none; color: #6366f1; border: none;
+    font-size: 14px; cursor: pointer; margin-top: 16px;
+    width: 100%; text-align: center; font-weight: 600; padding: 0;
+  }
+  .link-btn:hover { text-decoration: underline; }
   .msg {
-    margin-top: 18px; padding: 12px; border-radius: 12px;
-    background: rgba(220,252,231,0.9); color: #166534; font-size: 14px;
+    margin-top: 18px; padding: 12px; border-radius: 8px;
+    background: #dcfce7; color: #166534; font-size: 14px;
     text-align: center; font-weight: 600; display: none;
   }
   .msg.show { display: block; }
+  .details {
+    margin-top: 12px; padding: 14px; border-radius: 8px;
+    background: #eef2ff; border: 1px solid #c7d2fe;
+    font-size: 13px; color: #1e293b; text-align: left; display: none;
+  }
+  .details.show { display: block; }
+  .details strong { display: inline-block; width: 110px; color: #4f46e5; }
+  .hidden { display: none; }
+  @media (max-width: 680px) {
+    .card { flex-direction: column; }
+    .left { padding: 30px; }
+  }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="logo">🎵</div>
-    <h1>SoundWave</h1>
-    <p class="sub">Sign in and start streaming</p>
+    <div class="left">
+      <div class="icon">🛍️</div>
+      <h2 id="leftTitle">Welcome Back!</h2>
+      <p id="leftText">Sign in to your customer account to track orders, manage your wishlist, and enjoy exclusive member offers.</p>
+    </div>
+    <div class="right">
+      <h1 id="title">Customer Login</h1>
+      <p class="sub" id="subtitle">Enter your details to continue</p>
 
-    <form id="loginForm">
-      <input type="email" id="email" placeholder="Email address" required>
-      <input type="password" id="password" placeholder="Password" required>
+      <form id="loginForm">
+        <label>Email or Phone</label>
+        <input type="text" id="user" placeholder="you@example.com" required>
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+        <div class="row">
+          <label class="remember"><input type="checkbox"> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <button type="submit">Login</button>
+      </form>
 
-      <div class="row">
-        <label class="remember"><input type="checkbox" id="remember"> Remember me</label>
-        <a href="#">Forgot password?</a>
-      </div>
+      <form id="signupForm" class="hidden">
+        <label>Full Name</label>
+        <input type="text" id="sName" placeholder="Enter your full name" required>
+        <label>Email Address</label>
+        <input type="email" id="sEmail" placeholder="you@example.com" required>
+        <label>Phone Number</label>
+        <input type="tel" id="sPhone" placeholder="Enter phone number" required>
+        <label>Address</label>
+        <input type="text" id="sAddress" placeholder="Enter delivery address" required>
+        <label>Password</label>
+        <input type="password" id="sPassword" placeholder="Create a password" required>
+        <label>Confirm Password</label>
+        <input type="password" id="sConfirm" placeholder="Re-enter password" required>
+        <label class="remember" style="margin-bottom:16px;">
+          <input type="checkbox" id="sTerms" required> I agree to the Terms &amp; Conditions
+        </label>
+        <button type="submit">Create Account</button>
+      </form>
 
-      <button type="submit">Login</button>
-    </form>
+      <div class="msg" id="msg"></div>
+      <div class="details" id="details"></div>
 
-    <div class="msg" id="msg">✅ Login Successful! Let the music play 🎶</div>
+      <button class="link-btn" id="toggleBtn">Don't have an account? Create Account</button>
+    </div>
   </div>
 
 <script>
-  const form = document.getElementById('loginForm');
+  const loginForm = document.getElementById('loginForm');
+  const signupForm = document.getElementById('signupForm');
   const msg = document.getElementById('msg');
-  form.addEventListener('submit', function(e) {
+  const details = document.getElementById('details');
+  const toggleBtn = document.getElementById('toggleBtn');
+  const title = document.getElementById('title');
+  const subtitle = document.getElementById('subtitle');
+  const leftTitle = document.getElementById('leftTitle');
+  const leftText = document.getElementById('leftText');
+  let isLogin = true;
+
+  toggleBtn.addEventListener('click', () => {
+    isLogin = !isLogin;
+    loginForm.classList.toggle('hidden', !isLogin);
+    signupForm.classList.toggle('hidden', isLogin);
+    title.textContent = isLogin ? 'Customer Login' : 'Create Customer Account';
+    subtitle.textContent = isLogin ? 'Enter your details to continue' : 'Fill in your details to register';
+    leftTitle.textContent = isLogin ? 'Welcome Back!' : 'Join Us Today!';
+    leftText.textContent = isLogin
+      ? 'Sign in to your customer account to track orders, manage your wishlist, and enjoy exclusive member offers.'
+      : 'Create your account to start shopping, save favorites, and get exclusive member discounts.';
+    toggleBtn.textContent = isLogin ? "Don't have an account? Create Account" : 'Already have an account? Login';
+    msg.classList.remove('show');
+    details.classList.remove('show');
+  });
+
+  loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const email = document.getElementById('email').value.trim();
+    const user = document.getElementById('user').value.trim();
     const pass = document.getElementById('password').value.trim();
-    if (email && pass) {
-      msg.textContent = '✅ Login Successful! Welcome, ' + email;
+    if (user && pass) {
+      msg.textContent = '✅ Login Successful! Welcome back, ' + user;
       msg.classList.add('show');
+      details.classList.remove('show');
     }
   });
-</script>
-</body>
-</html>
+
+  signupForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('sName').value.trim();
+    const email = document.getElementById('sEmail').value.trim();
+    const phone = document.getElementById('sPhone').value.trim();
+    const address = document.getElementById('sAddress').value.trim();
+    const pass = document.getElementById('sPassword').value;
+    const confirm = document.getElementById('sConfirm').value;
+
+    if (pass !== confirm) {
+      msg.textContent = '❌ Passwords do not match!';
+      msg.classList.add('show');
+      details.classList.remove('show');
+      return;
+    }
+    msg.textContent = '✅ Account Created Successfully!';
+    msg.classList.add('show');
+    details.innerHTML =
+      '<strong>Name:</strong> ' + name + '<br>' +
+      '<strong>Email:</strong> ' + email + '<br>' +
+      '<strong>Phone:</strong> ' + phone + '<br>' +
+      '<strong>Address:</strong
