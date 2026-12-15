@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music App Login</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+  }
+  .card {
+    width: 100%; max-width: 400px;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(120,80,160,0.22);
+    padding: 40px 34px;
+    text-align: center;
+  }
+  .logo {
+    width: 68px; height: 68px; margin: 0 auto 16px;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; color: #fff;
+    box-shadow: 0 6px 18px rgba(139,92,246,0.4);
+  }
+  h1 { color: #4c1d95; font-size: 24px; margin-bottom: 4px; }
+  .sub { color: #6d28d9; font-size: 13px; margin-bottom: 26px; opacity: .8; }
+  input {
+    width: 100%; padding: 13px 15px; margin-bottom: 14px;
+    border: 1.5px solid rgba(255,255,255,0.8);
+    background: rgba(255,255,255,0.75);
+    border-radius: 12px; font-size: 14px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  input:focus { outline: none; border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 13px; color: #5b21b6; }
+  .row a { color: #7c3aed; text-decoration: none; font-weight: 600; }
+  .row a:hover { text-decoration: underline; }
+  .remember { display: flex; align-items: center; gap: 6px; }
+  .remember input { width: auto; margin: 0; }
+  button {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    color: #fff; border: none; border-radius: 12px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: transform .15s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(139,92,246,0.4); }
+  .msg {
+    margin-top: 18px; padding: 12px; border-radius: 12px;
+    background: rgba(220,252,231,0.9); color: #166534; font-size: 14px;
+    text-align: center; font-weight: 600; display: none;
+  }
+  .msg.show { display: block; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🎵</div>
+    <h1>SoundWave</h1>
+    <p class="sub">Sign in and start streaming</p>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email address" required>
+      <input type="password" id="password" placeholder="Password" required>
+
+      <div class="row">
+        <label class="remember"><input type="checkbox" id="remember"> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="msg" id="msg">✅ Login Successful! Let the music play 🎶</div>
+  </div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const msg = document.getElementById('msg');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    if (email && pass) {
+      msg.textContent = '✅ Login Successful! Welcome, ' + email;
+      msg.classList.add('show');
+    }
+  });
+</script>
+</body>
+</html>
